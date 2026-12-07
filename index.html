@@ -482,6 +482,7 @@
     async function fetchGlobalAssignments() {
       if (hasCloudConfig()) {
         const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID.trim()}/latest`, {
+          cache: "no-store",
           headers: { "X-Master-Key": JSONBIN_API_KEY.trim() }
         });
         if (!res.ok) throw new Error("Cloud read failed");
@@ -744,24 +745,28 @@
 
     resetBtn.addEventListener("click", async () => {
       if (!isMaster) return;
-      if (confirm("Reset all draws and unlock this device?")) {
-        try {
-          await saveGlobalAssignments({});
-        } catch (e) {
-          console.error(e);
-        }
-        localStorage.removeItem(STORAGE_KEY);
-        isDrawing = false;
-        nameInput.value = "";
-        nameInput.disabled = false;
-        drawBtn.disabled = false;
-        loadingArea.style.display = "none";
-        resultBox.style.display = "none";
-        inputSection.style.display = "flex";
-        statusBadge.textContent = "One-Time Draw 🔒";
-        hostLog.style.display = "none";
-        toggleLogBtn.textContent = "👁️ View All Pairs";
-        hideError();
+      if (!confirm("Reset all draws and unlock this device?")) return;
+
+      // Unlock current browser immediately regardless of network/cloud outcome
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(LOCAL_POOL_KEY);
+
+      isDrawing = false;
+      nameInput.value = "";
+      nameInput.disabled = false;
+      drawBtn.disabled = false;
+      loadingArea.style.display = "none";
+      resultBox.style.display = "none";
+      inputSection.style.display = "flex";
+      statusBadge.textContent = "One-Time Draw 🔒";
+      hostLog.style.display = "none";
+      toggleLogBtn.textContent = "👁️ View All Pairs";
+      hideError();
+
+      try {
+        await saveGlobalAssignments({});
+      } catch (e) {
+        console.error("Cloud reset warning:", e);
       }
     });
 
