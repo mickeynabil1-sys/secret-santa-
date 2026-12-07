@@ -8,7 +8,6 @@
   <style>
     :root {
       --pine-dark: #071e15;
-      --pine-mid: #0f3827;
       --card-bg: rgba(13, 44, 31, 0.92);
       --xmas-red: #d42426;
       --xmas-red-dark: #9e1618;
@@ -17,11 +16,7 @@
       --muted: #cbd5e1;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Poppins', sans-serif;
@@ -77,16 +72,9 @@
     #snow-canvas { z-index: 1; }
     #confetti-canvas { z-index: 100; }
 
-    .container {
-      width: 100%;
-      max-width: 620px;
-      z-index: 5;
-    }
+    .container { width: 100%; max-width: 620px; z-index: 5; }
 
-    header {
-      text-align: center;
-      margin-bottom: 1.75rem;
-    }
+    header { text-align: center; margin-bottom: 1.75rem; }
 
     h1 {
       font-family: 'Mountains of Christmas', cursive;
@@ -96,11 +84,7 @@
       letter-spacing: 1px;
     }
 
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.98rem;
-      margin-top: 0.3rem;
-    }
+    .subtitle { color: var(--muted); font-size: 0.98rem; margin-top: 0.3rem; }
 
     .card {
       background: var(--card-bg);
@@ -132,22 +116,11 @@
       display: none;
     }
 
-    .input-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
+    .input-group { display: flex; flex-direction: column; gap: 0.85rem; }
 
-    label {
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: #f1f5f9;
-    }
+    label { font-size: 0.98rem; font-weight: 600; color: #f1f5f9; }
 
-    .input-row {
-      display: flex;
-      gap: 0.75rem;
-    }
+    .input-row { display: flex; gap: 0.75rem; }
 
     input[type="text"], input[type="password"] {
       flex: 1;
@@ -186,10 +159,7 @@
       box-shadow: 0 8px 20px rgba(212, 36, 38, 0.45);
     }
 
-    .btn-primary:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .error-msg {
       color: #fca5a5;
@@ -201,11 +171,7 @@
       display: none;
     }
 
-    .loading-area {
-      display: none;
-      margin-top: 1.5rem;
-      text-align: center;
-    }
+    .loading-area { display: none; margin-top: 1.5rem; text-align: center; }
 
     .loading-status {
       font-size: 0.98rem;
@@ -221,20 +187,13 @@
       border-radius: 999px;
       border: 2px solid rgba(248, 178, 41, 0.45);
       overflow: hidden;
-      position: relative;
     }
 
     .bar-fill {
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: repeating-linear-gradient(
-        45deg,
-        #d42426,
-        #d42426 12px,
-        #ffffff 12px,
-        #ffffff 24px
-      );
+      background: repeating-linear-gradient(45deg, #d42426, #d42426 12px, #ffffff 12px, #ffffff 24px);
       background-size: 34px 34px;
       animation: moveStripes 0.8s linear infinite;
       transition: width 0.08s linear;
@@ -245,12 +204,7 @@
       100% { background-position: 34px 0; }
     }
 
-    .percent-text {
-      margin-top: 0.5rem;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--snow-white);
-    }
+    .percent-text { margin-top: 0.5rem; font-size: 1.25rem; font-weight: 700; color: var(--snow-white); }
 
     .result-box {
       display: none;
@@ -268,11 +222,7 @@
       100% { transform: scale(1); opacity: 1; }
     }
 
-    .result-label {
-      font-size: 1rem;
-      color: #fde68a;
-      margin-bottom: 0.5rem;
-    }
+    .result-label { font-size: 1rem; color: #fde68a; margin-bottom: 0.5rem; }
 
     .chosen-name {
       font-size: 2.2rem;
@@ -291,11 +241,7 @@
       display: inline-block;
     }
 
-    .master-trigger-wrap {
-      display: flex;
-      justify-content: center;
-      margin-top: 0.25rem;
-    }
+    .master-trigger-wrap { display: flex; justify-content: center; margin-top: 0.25rem; }
 
     .btn-master-trigger {
       background: transparent;
@@ -309,10 +255,7 @@
       transition: all 0.2s;
     }
 
-    .btn-master-trigger:hover {
-      color: var(--xmas-gold);
-      border-color: var(--xmas-gold);
-    }
+    .btn-master-trigger:hover { color: var(--xmas-gold); border-color: var(--xmas-gold); }
 
     .pin-box {
       display: none;
@@ -324,19 +267,9 @@
       text-align: center;
     }
 
-    .pin-row {
-      display: flex;
-      gap: 0.5rem;
-      margin-top: 0.6rem;
-      justify-content: center;
-    }
+    .pin-row { display: flex; gap: 0.5rem; margin-top: 0.6rem; justify-content: center; }
 
-    .pin-row input {
-      max-width: 180px;
-      padding: 0.55rem 0.8rem;
-      font-size: 0.95rem;
-      text-align: center;
-    }
+    .pin-row input { max-width: 180px; padding: 0.55rem 0.8rem; font-size: 0.95rem; text-align: center; }
 
     .master-panel {
       display: none;
@@ -357,12 +290,7 @@
       font-size: 0.95rem;
     }
 
-    .master-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 0.85rem;
-    }
+    .master-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.85rem; }
 
     .btn-secondary {
       background: rgba(255, 255, 255, 0.06);
@@ -375,10 +303,7 @@
       cursor: pointer;
     }
 
-    .btn-secondary:hover {
-      border-color: var(--xmas-gold);
-      background: rgba(248, 178, 41, 0.14);
-    }
+    .btn-secondary:hover { border-color: var(--xmas-gold); background: rgba(248, 178, 41, 0.14); }
 
     .btn-danger {
       background: rgba(212, 36, 38, 0.25);
@@ -392,10 +317,7 @@
       cursor: pointer;
     }
 
-    .btn-danger:hover {
-      background: rgba(212, 36, 38, 0.45);
-      color: #fff;
-    }
+    .btn-danger:hover { background: rgba(212, 36, 38, 0.45); color: #fff; }
 
     .host-log {
       display: none;
@@ -428,7 +350,7 @@
   <div class="container">
     <header>
       <h1>Secret Santa 🎅</h1>
-      <p class="subtitle">Type your name once to reveal your Secret Santa recipient 🎄</p>
+      <p class="subtitle">Type your first name once to reveal your Secret Santa recipient 🎄</p>
     </header>
 
     <div class="card">
@@ -440,14 +362,13 @@
         </div>
       </div>
 
-      <!-- Input Section (Hidden permanently after drawing) -->
       <div class="input-group" id="input-section">
         <label for="name-input">Type your name:</label>
         <div class="input-row">
           <input
             type="text"
             id="name-input"
-            placeholder="Write your full name..."
+            placeholder="Write your first name..."
             autocomplete="off"
             spellcheck="false"
           />
@@ -456,16 +377,12 @@
         <div class="error-msg" id="error-msg"></div>
       </div>
 
-      <!-- Loading Progress -->
       <div class="loading-area" id="loading-area">
         <div class="loading-status" id="loading-status">Checking Santa's list...</div>
-        <div class="bar-wrapper">
-          <div class="bar-fill" id="bar-fill"></div>
-        </div>
+        <div class="bar-wrapper"><div class="bar-fill" id="bar-fill"></div></div>
         <div class="percent-text" id="percent-text">0%</div>
       </div>
 
-      <!-- Permanent Result Box (No Hide/Retry button) -->
       <div class="result-box" id="result-box">
         <div class="result-label" id="result-label">🎄 You are Secret Santa for:</div>
         <div class="chosen-name" id="chosen-name">---</div>
@@ -473,7 +390,6 @@
       </div>
     </div>
 
-    <!-- Master Access -->
     <div class="master-trigger-wrap" id="master-trigger-wrap">
       <button class="btn-master-trigger" id="master-trigger-btn">👑 Master Access</button>
     </div>
@@ -493,36 +409,39 @@
         <button class="btn-secondary" id="lock-master-btn">🔒 Lock</button>
       </div>
       <div class="master-actions">
-        <button class="btn-danger" id="reset-btn">🔄 Reset All (Unlock Device)</button>
-        <button class="btn-secondary" id="toggle-log-btn">👁️ View Device Draw</button>
+        <button class="btn-danger" id="reset-btn">🔄 Reset All</button>
+        <button class="btn-secondary" id="toggle-log-btn">👁️ View All Pairs</button>
       </div>
-      <div class="host-log" id="host-log">
-        <ul id="log-list"></ul>
-      </div>
+      <div class="host-log" id="host-log"><ul id="log-list"></ul></div>
     </div>
   </div>
 
   <script>
     const MASTER_PIN = "2026";
     const STORAGE_KEY = "secret_santa_2026_locked_draw";
+    const LOCAL_POOL_KEY = "secret_santa_2026_local_pool";
+
+    // Optional cloud sync via JSONBin.io so no name repeats across different devices
+    const JSONBIN_BIN_ID = "";
+    const JSONBIN_API_KEY = "";
 
     const participants = [
-      "Bishoy Kamel",
-      "Mina Ibrahim",
-      "Roaa Safwat",
-      "Micky",
-      "Alaa Ibrahim",
-      "Mira Michel",
+      "Bishoy",
+      "Mina",
+      "Roaa",
+      "Mickey",
+      "Alaa",
+      "Mira",
       "Basma",
-      "Mariam Mohamed",
-      "Mohamed Abdelfattah",
-      "Tony Refaat",
-      "Aya Mohamed",
-      "Menna Salah",
+      "Mariam",
+      "Mohamed",
+      "Tony",
+      "Aya",
+      "Menna",
       "Sama",
       "Youstina",
-      "Jana Amir",
-      "Ibrahim Zaft",
+      "Jana",
+      "Ibrahim",
       "Mariz"
     ];
 
@@ -557,6 +476,41 @@
     const logList = document.getElementById("log-list");
     const resetBtn = document.getElementById("reset-btn");
 
+    function hasCloudConfig() {
+      return Boolean(JSONBIN_BIN_ID.trim() && JSONBIN_API_KEY.trim());
+    }
+
+    async function fetchGlobalAssignments() {
+      if (hasCloudConfig()) {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID.trim()}/latest`, {
+          headers: { "X-Master-Key": JSONBIN_API_KEY.trim() }
+        });
+        if (!res.ok) throw new Error("Cloud read failed");
+        const json = await res.json();
+        return (json.record && json.record.assignments) || {};
+      }
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_POOL_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    async function saveGlobalAssignments(assignmentsObj) {
+      localStorage.setItem(LOCAL_POOL_KEY, JSON.stringify(assignmentsObj));
+      if (hasCloudConfig()) {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID.trim()}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Master-Key": JSONBIN_API_KEY.trim()
+          },
+          body: JSON.stringify({ assignments: assignmentsObj })
+        });
+        if (!res.ok) throw new Error("Cloud write failed");
+      }
+    }
+
     function init() {
       const lightsContainer = document.getElementById("lights");
       for (let i = 0; i < 24; i++) {
@@ -564,12 +518,10 @@
         bulb.className = "bulb";
         lightsContainer.appendChild(bulb);
       }
-
       checkExistingLock();
       startSnow();
     }
 
-    // Check if this user/device already drew a name
     function checkExistingLock() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -600,9 +552,7 @@
       errorMsg.style.display = "block";
     }
 
-    function hideError() {
-      errorMsg.style.display = "none";
-    }
+    function hideError() { errorMsg.style.display = "none"; }
 
     function findParticipant(rawInput) {
       const cleaned = rawInput.trim().toLowerCase().replace(/\s+/g, " ");
@@ -610,15 +560,16 @@
       return participants.find(p => p.toLowerCase() === cleaned) || null;
     }
 
-    function pickRandomTarget(giver) {
-      const candidates = participants.filter(p => p !== giver);
+    function pickUniqueTarget(giver, currentAssignments) {
+      const alreadyTakenTargets = new Set(Object.values(currentAssignments));
+      const candidates = participants.filter(p => p !== giver && !alreadyTakenTargets.has(p));
+      if (candidates.length === 0) return null;
       return candidates[Math.floor(Math.random() * candidates.length)];
     }
 
-    function startDraw() {
+    async function startDraw() {
       if (isDrawing) return;
 
-      // Double check if already drawn
       if (localStorage.getItem(STORAGE_KEY)) {
         checkExistingLock();
         return;
@@ -635,6 +586,35 @@
       isDrawing = true;
       drawBtn.disabled = true;
       nameInput.disabled = true;
+
+      let latestAssignments = {};
+      let chosen = null;
+
+      try {
+        latestAssignments = await fetchGlobalAssignments();
+        if (latestAssignments[giver]) {
+          isDrawing = false;
+          drawBtn.disabled = false;
+          nameInput.disabled = false;
+          showError(`⚠️ ${giver} has already drawn a name!`);
+          return;
+        }
+        chosen = pickUniqueTarget(giver, latestAssignments);
+        if (!chosen) {
+          isDrawing = false;
+          drawBtn.disabled = false;
+          nameInput.disabled = false;
+          showError("⚠️ No remaining unique names available!");
+          return;
+        }
+      } catch (err) {
+        isDrawing = false;
+        drawBtn.disabled = false;
+        nameInput.disabled = false;
+        showError("⚠️ Connection error while checking available names. Try again.");
+        return;
+      }
+
       inputSection.style.display = "none";
       loadingArea.style.display = "block";
 
@@ -645,11 +625,11 @@
       const statusMessages = [
         "Checking Santa's nice list... 📜",
         "Shuffling the gift bag... 🎁",
-        "Consulting the North Pole elves... 🧝",
+        "Reserving your unique match... 🧝",
         "Locking in your secret match... 🔒"
       ];
 
-      const interval = setInterval(() => {
+      const interval = setInterval(async () => {
         progress += 2;
         if (progress > 100) progress = 100;
 
@@ -663,8 +643,26 @@
 
         if (progress >= 100) {
           clearInterval(interval);
+          try {
+            const updated = await fetchGlobalAssignments();
+            if (!updated[giver] && !Object.values(updated).includes(chosen)) {
+              updated[giver] = chosen;
+              await saveGlobalAssignments(updated);
+            } else if (updated[giver]) {
+              chosen = updated[giver];
+            } else {
+              const fallback = pickUniqueTarget(giver, updated);
+              if (fallback) {
+                chosen = fallback;
+                updated[giver] = chosen;
+                await saveGlobalAssignments(updated);
+              }
+            }
+          } catch (e) {
+            console.error(e);
+          }
+
           setTimeout(() => {
-            const chosen = pickRandomTarget(giver);
             localStorage.setItem(STORAGE_KEY, JSON.stringify({
               giver: giver,
               receiver: chosen,
@@ -672,17 +670,14 @@
             }));
             isDrawing = false;
             showLockedResult(giver, chosen, true);
-          }, 300);
+          }, 250);
         }
       }, 50);
     }
 
     drawBtn.addEventListener("click", startDraw);
-    nameInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") startDraw();
-    });
+    nameInput.addEventListener("keydown", (e) => { if (e.key === "Enter") startDraw(); });
 
-    // Master Mode Handlers
     masterTriggerBtn.addEventListener("click", () => {
       pinBox.style.display = pinBox.style.display === "block" ? "none" : "block";
       pinError.style.display = "none";
@@ -705,47 +700,57 @@
     }
 
     pinSubmitBtn.addEventListener("click", unlockMaster);
-    pinInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") unlockMaster();
-    });
+    pinInput.addEventListener("keydown", (e) => { if (e.key === "Enter") unlockMaster(); });
 
     lockMasterBtn.addEventListener("click", () => {
       isMaster = false;
       masterPanel.style.display = "none";
       hostLog.style.display = "none";
-      toggleLogBtn.textContent = "👁️ View Device Draw";
+      toggleLogBtn.textContent = "👁️ View All Pairs";
       masterBadge.style.display = "none";
       masterTriggerWrap.style.display = "flex";
     });
 
-    function updateHostLog() {
-      logList.innerHTML = "";
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (!saved) {
-        logList.innerHTML = "<li>No draw recorded on this device yet.</li>";
-        return;
+    async function updateHostLog() {
+      logList.innerHTML = "<li>Loading pairs...</li>";
+      try {
+        const allPairs = await fetchGlobalAssignments();
+        const entries = Object.entries(allPairs);
+        logList.innerHTML = "";
+        if (entries.length === 0) {
+          logList.innerHTML = "<li>No draws completed yet.</li>";
+          return;
+        }
+        entries.forEach(([giver, receiver]) => {
+          const li = document.createElement("li");
+          li.textContent = `${giver} ➔ ${receiver}`;
+          logList.appendChild(li);
+        });
+      } catch {
+        logList.innerHTML = "<li>Could not load pairs.</li>";
       }
-      const data = JSON.parse(saved);
-      const li = document.createElement("li");
-      li.textContent = `${data.giver} ➔ ${data.receiver}`;
-      logList.appendChild(li);
     }
 
     toggleLogBtn.addEventListener("click", () => {
       if (!isMaster) return;
       if (hostLog.style.display === "block") {
         hostLog.style.display = "none";
-        toggleLogBtn.textContent = "👁️ View Device Draw";
+        toggleLogBtn.textContent = "👁️ View All Pairs";
       } else {
         updateHostLog();
         hostLog.style.display = "block";
-        toggleLogBtn.textContent = "🙈 Hide Draw";
+        toggleLogBtn.textContent = "🙈 Hide Pairs";
       }
     });
 
-    resetBtn.addEventListener("click", () => {
+    resetBtn.addEventListener("click", async () => {
       if (!isMaster) return;
-      if (confirm("Unlock this device and reset the draw?")) {
+      if (confirm("Reset all draws and unlock this device?")) {
+        try {
+          await saveGlobalAssignments({});
+        } catch (e) {
+          console.error(e);
+        }
         localStorage.removeItem(STORAGE_KEY);
         isDrawing = false;
         nameInput.value = "";
@@ -756,7 +761,7 @@
         inputSection.style.display = "flex";
         statusBadge.textContent = "One-Time Draw 🔒";
         hostLog.style.display = "none";
-        toggleLogBtn.textContent = "👁️ View Device Draw";
+        toggleLogBtn.textContent = "👁️ View All Pairs";
         hideError();
       }
     });
@@ -842,4 +847,5 @@
     init();
   </script>
 </body>
+</html>
 </html>
